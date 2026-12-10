@@ -1,0 +1,1 @@
+module.exports=(schema,source="body")=>(req,res,next)=>{const {value,error}=schema.validate(req[source],{abortEarly:false,stripUnknown:true});if(error)return res.status(400).json({success:false,message:"Validation failed",code:"VALIDATION_ERROR",errors:error.details.map(d=>({field:d.path.join("."),message:d.message}))});req[source]=value;next();};

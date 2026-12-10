@@ -1,0 +1,212 @@
+ADD
+Form → New Object → Array
+
+EDIT
+Array → Existing Object → Form
+                    ↓
+                 editId
+
+UPDATE
+Form → map(editId) → Replace/Merge Existing Object
+
+DELETE
+Array → filter(id) → Array
+
+11. ADD vs EDIT vs UPDATE vs DELETE
+ADD
+const handleAdd = () => {
+  const newEmployee = {
+    id: Date.now(),
+    ...form,
+  };
+
+  setEmployees((prev) => [
+    ...prev,
+    newEmployee,
+  ]);
+};
+Form → New Object → Array
+EDIT
+const handleEdit = (employee) => {
+  setForm(employee);
+  setEditId(employee.id);
+};
+Existing Object → Form
+UPDATE
+const handleUpdate = () => {
+  setEmployees((prev) =>
+    prev.map((employee) =>
+      employee.id === editId
+        ? { ...employee, ...form }
+        : employee
+    )
+  );
+};
+Form → Existing Object
+DELETE
+const handleDelete = (id) => {
+  setEmployees((prev) =>
+    prev.filter((employee) => employee.id !== id)
+  );
+};
+ID → Remove from Array
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        REACT STATE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OBJECT
+→ spread previous object
+
+setState(prev => ({
+  ...prev,
+  name: value
+}))
+
+
+DYNAMIC OBJECT FIELD
+→ computed property
+
+setState(prev => ({
+  ...prev,
+  [name]: value
+}))
+
+
+ARRAY ADD
+→ spread
+
+[...prev, newItem]
+
+
+ARRAY UPDATE
+→ map
+
+prev.map(item =>
+  item.id === id
+    ? { ...item, field: value }
+    : item
+)
+
+
+ARRAY REMOVE
+→ filter
+
+prev.filter(item =>
+  item.id !== id
+)
+
+
+SIMPLE ARRAY UPDATE
+→ map + index
+
+prev.map((item, index) =>
+  index === targetIndex
+    ? newValue
+    : item
+)
+
+
+OBJECT INSIDE ARRAY
+→ map + spread item
+
+prev.map(item =>
+  item.id === id
+    ? { ...item, field: value }
+    : item
+)
+
+
+DYNAMIC OBJECT INSIDE ARRAY
+→ map + [name]
+
+prev.map(item =>
+  item.id === id
+    ? { ...item, [name]: value }
+    : item
+)
+
+
+NESTED OBJECT
+→ spread every changed level
+
+{
+  ...prev,
+  address: {
+    ...prev.address,
+    city: value
+  }
+}
+
+
+NESTED ARRAY
+→ map at every array level
+
+
+DYNAMIC FIELDS
+→ separate ADD / CHANGE / REMOVE logic
+
+ADD    → spread
+CHANGE → map
+REMOVE → filter
+
+
+EDIT
+→ load existing record into form
+→ store editId
+
+
+SUBMIT
+→ decide ADD or UPDATE
+
+
+ADD
+→ [...prev, newItem]
+
+
+UPDATE
+→ map()
+
+
+DELETE
+→ filter()
+
+
+API
+→ loading / success / error
+
+FETCH_START
+FETCH_SUCCESS
+FETCH_ERROR
+
+
+FORM
+→ values
+→ errors
+→ touched
+→ status
+
+
+useState
+→ setState(prev => ...)
+
+
+useReducer
+→ dispatch(action)
+→ reducer(state, action)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ADD     → [...prev, newItem]
+
+UPDATE  → prev.map(...)
+
+DELETE  → prev.filter(...)
+
+EDIT    → existing record → form
+
+editId  → tells UPDATE which record to modify
+
+OBJECT  → { ...prev, field: value }
+
+NESTED  → spread each required level
+
+DYNAMIC → [name]: value

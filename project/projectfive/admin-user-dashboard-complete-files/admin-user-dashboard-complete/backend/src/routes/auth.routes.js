@@ -1,0 +1,1 @@
+const r=require("express").Router(),c=require("../controllers/auth.controller"),v=require("../middleware/validate"),{loginSchema}=require("../validators/auth.validator"),auth=require("../middleware/authenticate");r.post("/login",v(loginSchema),c.login);r.post("/refresh",c.refresh);r.post("/logout",c.logout);r.post("/logout-all",auth,c.logoutAll);module.exports=r;

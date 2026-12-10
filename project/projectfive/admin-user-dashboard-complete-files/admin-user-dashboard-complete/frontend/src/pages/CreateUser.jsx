@@ -1,0 +1,1 @@
+import {useNavigate} from "react-router-dom";import UserForm from "../components/UserForm";export default function CreateUser(){const n=useNavigate();return <UserForm mode="create" onSuccess={u=>n(`/admin/users/${u.id}/edit`)} onCancel={()=>n("/admin/users")}/>};

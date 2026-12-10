@@ -1,0 +1,14 @@
+const router=require('express').Router(),c=require('../controllers/adminController');
+const {authenticate,authorize}=require('../middleware/auth');
+const {upload}=require('../middleware/upload'),validate=require('../middleware/validate'),s=require('../validators/schemas');
+router.use(authenticate,authorize('admin'));
+router.get('/dashboard',c.dashboard);
+router.get('/profile',c.adminProfile);
+router.put('/profile',c.updateAdminProfile);
+router.put('/change-password',c.changeAdminPassword);
+router.get('/users',validate(s.query,'query'),c.list);
+router.post('/users',upload.any(),validate(s.user),c.create);
+router.get('/users/:id',c.get);
+router.put('/users/:id',upload.any(),validate(s.user),c.update);
+router.delete('/users/:id',c.remove);
+module.exports=router;

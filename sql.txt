@@ -1,0 +1,258 @@
+Email:    admin@example.com
+Password: Admin@12345
+
+-- =====================================================
+-- RBAC USER MANAGEMENT SYSTEM
+-- Database and all 13 tables
+-- =====================================================
+
+CREATE DATABASE IF NOT EXISTS rbac_user_management
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE rbac_user_management;
+
+-- 1. COUNTRIES
+CREATE TABLE IF NOT EXISTS countries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    iso_code VARCHAR(10),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- 2. STATES
+CREATE TABLE IF NOT EXISTS states (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    country_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_state (country_id, name),
+    CONSTRAINT fk_states_country
+        FOREIGN KEY (country_id) REFERENCES countries(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 3. CITIES
+CREATE TABLE IF NOT EXISTS cities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    state_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_city (state_id, name),
+    CONSTRAINT fk_cities_state
+        FOREIGN KEY (state_id) REFERENCES states(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 4. USERS
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    date_of_birth DATE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+    gender ENUM('male', 'female', 'other') DEFAULT NULL,
+    about TEXT,
+    profile_photo_file_id BIGINT DEFAULT NULL,
+    country_id INT DEFAULT NULL,
+    state_id INT DEFAULT NULL,
+    city_id INT DEFAULT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    INDEX idx_users_role (role),
+    INDEX idx_users_name (name),
+    INDEX idx_users_location (country_id, state_id, city_id),
+
+    CONSTRAINT fk_users_country
+        FOREIGN KEY (country_id) REFERENCES countries(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_users_state
+        FOREIGN KEY (state_id) REFERENCES states(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_users_city
+        FOREIGN KEY (city_id) REFERENCES cities(id)
+        ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 5. STORED FILES
+CREATE TABLE IF NOT EXISTS stored_files (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    original_name VARCHAR(255) NOT NULL,
+    stored_name VARCHAR(255) NOT NULL,
+    mime_type VARCHAR(150),
+    size_bytes BIGINT NOT NULL,
+    relative_path VARCHAR(500) NOT NULL,
+    uploaded_by BIGINT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_stored_files_uploaded_by (uploaded_by),
+
+    CONSTRAINT fk_stored_files_user
+        FOREIGN KEY (uploaded_by) REFERENCES users(id)
+        ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 6. USER HOBBIES
+CREATE TABLE IF NOT EXISTS user_hobbies (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    hobby VARCHAR(100) NOT NULL,
+
+    UNIQUE KEY unique_user_hobby (user_id, hobby),
+
+    CONSTRAINT fk_hobbies_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 7. USER SKILLS
+CREATE TABLE IF NOT EXISTS user_skills (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    skill VARCHAR(100) NOT NULL,
+
+    UNIQUE KEY unique_user_skill (user_id, skill),
+
+    CONSTRAINT fk_skills_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 8. EMPLOYMENT DETAILS
+CREATE TABLE IF NOT EXISTS employment_details (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    company_name VARCHAR(200) NOT NULL,
+    designation VARCHAR(150),
+    employment_type VARCHAR(100),
+    start_date DATE,
+    end_date DATE,
+    currently_working BOOLEAN DEFAULT FALSE,
+    company_logo_file_id BIGINT DEFAULT NULL,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_employment_user (user_id),
+
+    CONSTRAINT fk_employment_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_employment_logo
+        FOREIGN KEY (company_logo_file_id) REFERENCES stored_files(id)
+        ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 9. EMPLOYMENT SKILLS
+CREATE TABLE IF NOT EXISTS employment_skills (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employment_id BIGINT NOT NULL,
+    skill VARCHAR(100) NOT NULL,
+
+    CONSTRAINT fk_employment_skills
+        FOREIGN KEY (employment_id)
+        REFERENCES employment_details(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 10. EMPLOYMENT BENEFITS
+CREATE TABLE IF NOT EXISTS employment_benefits (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    employment_id BIGINT NOT NULL,
+    benefit VARCHAR(150) NOT NULL,
+
+    CONSTRAINT fk_employment_benefits
+        FOREIGN KEY (employment_id)
+        REFERENCES employment_details(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 11. USER DOCUMENTS
+CREATE TABLE IF NOT EXISTS user_documents (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    file_id BIGINT NOT NULL,
+    document_name VARCHAR(200),
+
+    INDEX idx_documents_user (user_id),
+
+    CONSTRAINT fk_documents_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_documents_file
+        FOREIGN KEY (file_id) REFERENCES stored_files(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 12. REFRESH TOKENS
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    token_hash VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    revoked_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_refresh_user (user_id),
+    INDEX idx_refresh_expiry (expires_at),
+
+    CONSTRAINT fk_refresh_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- 13. PASSWORD OTPs
+CREATE TABLE IF NOT EXISTS password_otps (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    otp_hash VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    attempts INT NOT NULL DEFAULT 0,
+    used_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX idx_password_otp_user (user_id),
+    INDEX idx_password_otp_expiry (expires_at),
+
+    CONSTRAINT fk_password_otp_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- =====================================================
+-- SAMPLE LOCATION DATA
+-- =====================================================
+
+INSERT IGNORE INTO countries (id, name, iso_code)
+VALUES
+(1, 'India', 'IN');
+
+INSERT IGNORE INTO states (id, country_id, name)
+VALUES
+(1, 1, 'Gujarat'),
+(2, 1, 'Maharashtra'),
+(3, 1, 'Rajasthan');
+
+INSERT IGNORE INTO cities (state_id, name)
+VALUES
+(1, 'Ahmedabad'),
+(1, 'Surat'),
+(1, 'Vadodara'),
+(1, 'Rajkot'),
+(2, 'Mumbai'),
+(2, 'Pune'),
+(3, 'Jaipur'),
+(3, 'Udaipur');
+
+-- =====================================================
+-- VERIFY DATABASE AND TABLES
+-- =====================================================
+
+SHOW TABLES;

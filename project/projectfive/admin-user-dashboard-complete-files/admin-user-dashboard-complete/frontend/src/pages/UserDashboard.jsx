@@ -1,0 +1,1 @@
+import {useAuth} from "../context/AuthContext";export default function UserDashboard(){const {user,logout}=useAuth();return <div className="card"><h1>Welcome, {user?.firstName}</h1><p>{user?.email}</p><p>Role: {user?.role}</p><button onClick={logout}>Logout</button></div>}

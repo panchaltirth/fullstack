@@ -1,0 +1,12 @@
+const router=require('express').Router();
+const c=require('../controllers/authController'),v=require('../middleware/validate'),s=require('../validators/schemas');
+const {rateLimit}=require('express-rate-limit');
+const otpLimiter=rateLimit({windowMs:15*60*1000,limit:5,standardHeaders:true,legacyHeaders:false,message:{message:'Too many password reset attempts. Try again later.'}});
+router.post('/login',v(s.login),c.login);
+router.post('/refresh',c.refresh);
+router.post('/logout',c.logout);
+router.get('/me',require('../middleware/auth').authenticate,c.me);
+router.post('/forgot-password',otpLimiter,v(s.forgot),c.forgot);
+router.post('/verify-otp',otpLimiter,v(s.otp),c.verifyOtp);
+router.post('/reset-password',otpLimiter,v(s.reset),c.reset);
+module.exports=router;
