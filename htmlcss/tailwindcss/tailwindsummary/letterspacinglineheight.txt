@@ -1,0 +1,113 @@
+
+
+letter spacing 
+tracking-tighter
+tracking-tight
+tracking-normal
+tracking-wide
+tracking-wider
+tracking-widest
+<p class="tracking-tight">Hello World</p>
+
+<p class="tracking-normal">Hello World</p>
+
+<p class="tracking-wide">Hello World</p>
+
+<p class="tracking-widest">Hello World</p>
+tracking-tight
+
+H e l l o W o r l d
+ ↑
+characters closer
+
+
+tracking-normal
+
+H e l l o   W o r l d
+
+
+tracking-wide
+
+H  e  l  l  o    W  o  r  l  d
+ ↑
+more space
+
+
+tracking-widest
+
+H   e   l   l   o       W   o   r   l   d
+ ↑
+much more space
+
+tracking-[2px]
+tracking-[5px]
+tracking-[-1px]
+tracking-[0.2em]
+
+tracking-tighter
+      ↓
+   closer
+
+tracking-tight
+      ↓
+   closer
+
+tracking-normal
+      ↓
+   normal
+
+tracking-wide
+      ↓
+   wider
+
+tracking-wider
+      ↓
+   wider
+
+tracking-widest
+      ↓
+   widest
+
+
+line height 
+leading-none
+leading-tight
+leading-snug
+leading-normal
+leading-relaxed
+leading-loose
+
+leading-[20px]
+leading-[24px]
+leading-[32px]
+leading-[1.8]
+leading-none
+      ↓
+lines extremely close
+
+leading-tight
+      ↓
+lines close
+
+leading-snug
+      ↓
+lines slightly close
+
+leading-normal
+      ↓
+normal
+
+leading-relaxed
+      ↓
+lines more separated
+
+leading-loose
+      ↓
+lines very separated
+<p class="leading-[24px]">
+  Exact 24px line height
+</p>
+
+tracking → horizontal spacing between letters
+leading → vertical spacing between lines.
+=====================================================================================================

@@ -1,0 +1,169 @@
+
+
+border 
+<div class="border-2">
+2px border 
+
+<div class="border-4">
+4px border
+
+custom border width 
+<div class="border-[3px]">
+
+
+border on one side 
+border-t
+border-r
+border-b
+border-l
+top border 
+right border 
+bottom border 
+left border
+
+border-x 
+left + right
+
+<div class="border-x-4">
+4px border on left and right
+
+<div class="border-y">
+
+border       → all 4 sides, 1px
+border-2     → all 4 sides, 2px
+border-4     → all 4 sides, 4px
+border-8     → all 4 sides, 8px
+
+border-t     → top
+border-r     → right
+border-b     → bottom
+border-l     → left
+
+border-x     → left + right
+border-y     → top + bottom
+
+border style 
+border-solid
+border-dashed
+border-dotted
+border-double
+border-hidden
+border-none
+
+
+<div class="border border-solid">
+
+border color 
+
+<div class="border border-gray-300">
+
+<div class="border-2 border-dashed border-blue-500">
+width style color 
+
+
+<div class="border-4 border-gray-200 border-l-blue-500">
+<div class="border-x-blue-500">
+
+<div class="border-y-gray-300">
+
+border radius 
+rounded-*
+| Class          | Approx. radius |
+| -------------- | -------------: |
+| `rounded-none` |              0 |
+| `rounded-xs`   |            2px |
+| `rounded-sm`   |            4px |
+| `rounded-md`   |            6px |
+| `rounded-lg`   |            8px |
+| `rounded-xl`   |           12px |
+| `rounded-2xl`  |           16px |
+| `rounded-3xl`  |           24px |
+| `rounded-4xl`  |           32px |
+| `rounded-full` |  full/infinite |
+
+
+
+<div class="rounded-none">
+sharp corner 
+
+┌──────────────┐
+│              │
+└──────────────┘
+
+radius on one side 
+rounded-t-*
+rounded-r-*
+rounded-b-*
+rounded-l-*
+
+
+individual corners 
+rounded-tl-*
+rounded-tr-*
+rounded-br-*
+rounded-bl-*
+
+
+<div class="rounded-tl-xl rounded-br-xl">
+
+custom radius 
+<div class="rounded-[18px]">
+
+
+
+
+<div class="
+  border
+  border-gray-200
+  border-solid
+  rounded-xl
+  p-6
+">
+  <h2>Profile</h2>
+  <p>User information</p>
+</div>
+
+                    BORDER
+                       │
+       ┌───────────────┼────────────────┐
+       ↓               ↓                ↓
+     WIDTH            STYLE            COLOR
+       │               │                │
+       ↓               ↓                ↓
+    border           solid            gray
+    border-2         dashed            blue
+    border-4         dotted            red
+    border-8         double
+       │
+       ├── border-t
+       ├── border-r
+       ├── border-b
+       ├── border-l
+       ├── border-x
+       └── border-y
+
+
+                    RADIUS
+                       │
+                       ↓
+                  rounded-md
+                  rounded-lg
+                  rounded-xl
+                  rounded-2xl
+                  rounded-full
+                       │
+              ┌────────┼────────┐
+              ↓        ↓        ↓
+           rounded-t  rounded-r  rounded-b
+              │
+              └── rounded-tl / tr / br / bl
+
+
+                  DIVIDERS
+                     │
+             ┌───────┴───────┐
+             ↓               ↓
+          divide-x         divide-y
+             │               │
+          vertical        horizontal
+          separators      separators

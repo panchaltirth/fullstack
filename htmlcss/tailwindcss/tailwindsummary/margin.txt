@@ -1,0 +1,47 @@
+margin 
+m-1  → 4px
+m-2  → 8px
+m-4  → 16px
+m-5  → 20px
+m-6  → 24px
+
+margin individual 
+mt → top
+mr → right
+mb → bottom
+ml → left
+
+margin left right 
+mx-5
+my-5
+
+margin custom value m-[3px]
+
+
+auto 
+m-auto
+mx-auto
+my-auto
+mt-auto
+mr-auto
+mb-auto
+ml-auto
+so it does totalspace - remaiing space and mx-auto means divided resultnatspace/2 
+mx-auto
+→ left + right auto
+→ remaining space ÷ 2 on each side
+ml-auto
+→ all remaining space goes to left
+mr-auto
+→ all remaining space goes to right
+
+mx-100% means parent1000px so margin left and right will be 1000px
+if ml-auto means whatever spac is left on right side it will be moved to that means right-0 it will happen 
+ml-[20%]
+→ 20% of parent width
+mr-[20%]
+→ 20% of parent width
+mx-[20%]
+→ 20% of parent width on BOTH sides
+and in case of parenctage laues otpadding and margin 
+if ml-20% means it will divide parent width /20 and whatever answer that will be margin px 

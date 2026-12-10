@@ -1,0 +1,16 @@
+background-color 
+bg-transparent
+bg-black
+bg-white
+bg-red-50
+50   → lightest
+100
+200
+300
+400
+500  → middle/base
+600
+700
+800
+900
+950  → darkest

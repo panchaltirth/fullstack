@@ -1,0 +1,253 @@
+1. text-overflow
+2. text-wrap
+3. white-space
+4. word-break
+5. overflow-wrap
+6. hyphens
+
+
+
+text-overflow
+My text is overflowing. How should the overflow be displayed
+
+truncate
+text-ellipsis
+text-clip
+
+<div class="w-48 border">
+  <p class="truncate overflow-hidden whitespace-nowrap">
+    This is a very long piece of text that does not fit
+  </p>
+</div>
+
+┌────────────────────────┐
+│ This is a very long... │
+└────────────────────────┘
+
+
+<div class="w-48 border">
+  <p class="overflow-hidden whitespace-nowrap text-ellipsis">
+    This is a very long piece of text that does not fit
+  </p>
+</div>
+
+┌────────────────────────┐
+│ This is a very long... │
+└────────────────────────┘
+
+
+<div class="w-48 border">
+  <p class="overflow-hidden whitespace-nowrap text-clip">
+    This is a very long piece of text that does not fit
+  </p>
+</div>
+
+┌────────────────────────┐
+│ This is a very long pi │
+└────────────────────────┘
+
+
+
+text-wrap
+<div class="w-48 border">
+  <p class="text-wrap">
+    This is a very long piece of text that needs multiple lines
+  </p>
+</div>
+┌────────────────────────┐
+│ This is a very long    │
+│ piece of text that     │
+│ needs multiple lines   │
+└────────────────────────┘
+
+Normal wrapping. Words next line par chale jaate hain jab current line mein fit nahi hote.
+
+<div class="w-48 border">
+  <p class="text-nowrap">
+    This is a very long piece of text that does not wrap
+  </p>
+</div>
+No wrapping. Puri text ek hi line mein rahegi.
+┌────────────────────────┐
+│ This is a very long piece of text that does not wrap ───→
+└────────────────────────┘
+text-wrap
+→ normal wrapping
+
+text-nowrap
+→ no wrapping
+
+text-balance
+→ wrapping allowed + balance line lengths
+
+text-pretty
+→ wrapping allowed + improve paragraph line breaks
+
+
+whitespace 
+whitespace-normal
+whitespace-nowrap
+whitespace-pre
+whitespace-pre-line
+whitespace-pre-wrap
+whitespace-break-spaces
+
+whitespace nowrap 
+<div class="w-48 border">
+  <p class="whitespace-nowrap">
+    ₹10,000 per month
+  </p>
+</div>
+
+
+<div class="w-48 border">
+  <p class="whitespace-normal">
+    This is a long piece of text that can wrap normally.
+  </p>
+</div>
+┌────────────────────────┐
+│ This is a long piece   │
+│ of text that can wrap  │
+│ normally.              │
+└────────────────────────┘
+
+
+break-*
+word ke ANDAR break kar sakte hain?
+break-normal
+break-all
+break-keep
+
+
+break-nromal 
+<p class="break-normal">
+  hello verylongwordwithoutspaces
+</p>
+
+Browser normally prefers breaking between words.
+break-all
+<div class="w-40 border">
+  <p class="break-all">
+    hello verylongwordwithoutspaces
+  </p>
+</div>
+Can break anywhere inside the word:
+
+break-keep
+
+<div class="w-40 border">
+  <p class="break-keep">
+    Some text here
+  </p>
+</div>
+
+wrap-normal
+wrap-break-word
+wrap-anywhere
+
+
+
+wrap-normal
+
+<div class="w-40 border">
+  <p class="wrap-normal">
+    hello verylongwordwithoutspaces
+  </p>
+</div>
+
+
+wrap-break-word
+
+<div class="w-40 border">
+  <p class="wrap-break-word">
+    verylongusername@examplecompany.com
+  </p>
+</div>
+
+If the string is too long, it can break to prevent overflow:
+┌──────────────┐
+│ verylonguser │
+│ name@example │
+│ company.com  │
+└──────────────┘
+
+wrap-anywhere
+<div class="w-40 border">
+  <p class="wrap-anywhere">
+    verylongusername@examplecompany.com
+  </p>
+</div>
+
+┌──────────────────────────────────────────────┐
+│ TEXT WRAP                                    │
+│                                              │
+│ text-wrap                                    │
+│ → Should lines wrap?                         │
+│                                              │
+│ text-nowrap                                  │
+│ → Should lines NOT wrap?                     │
+└──────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────┐
+│ WHITE SPACE                                  │
+│                                              │
+│ whitespace-*                                 │
+│ → What happens to spaces/newlines + wrapping?│
+└──────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────┐
+│ WORD BREAK                                   │
+│                                              │
+│ break-*                                      │
+│ → Can I break INSIDE a word?                 │
+└──────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────┐
+│ OVERFLOW WRAP                                │
+│                                              │
+│ wrap-*                                       │
+│ → What if ONE giant unbroken string doesn't  │
+│   fit?                                       │
+└──────────────────────────────────────────────┘
+
+text-wrap
+→ line wrapping strategy
+
+whitespace
+→ spaces + newlines + wrapping behavior
+
+word-break
+→ where a WORD can break
+
+overflow-wrap
+→ what to do with an UNBREAKABLE/LONG STRING
+
+TEXT WRAP
+text-wrap
+text-nowrap
+text-balance
+text-pretty
+
+
+WHITE SPACE
+whitespace-normal
+whitespace-nowrap
+whitespace-pre
+whitespace-pre-line
+whitespace-pre-wrap
+whitespace-break-spaces
+
+
+WORD BREAK
+break-normal
+break-all
+break-keep
+
+
+OVERFLOW WRAP
+wrap-normal
+wrap-break-word
+wrap-anywhere

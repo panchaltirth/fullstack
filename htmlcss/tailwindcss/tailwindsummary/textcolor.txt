@@ -1,0 +1,18 @@
+color 
+text-{color}-{shade}
+text color 
+text-black
+text-white
+text-red-50
+red-50   → very light
+red-100
+red-200
+red-300
+red-400
+red-500  → usually the base/middle
+red-600
+red-700
+red-800
+red-900
+red-950  → very dark
+jitna number jyada utna dark jyada 

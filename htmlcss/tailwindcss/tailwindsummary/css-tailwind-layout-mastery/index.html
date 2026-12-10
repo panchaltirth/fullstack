@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Simple Footer</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- PAGE -->
+    <div id="app" class="min-h-screen w-full bg-white">
+      <!-- PAGE CONTENT -->
+      <div class="w-full h-[60vh] bg-blue-100 border-4">
+        <h1>Content</h1>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="w-full bg-gray-950 text-white">
+        <!-- FOOTER MAIN -->
+        <div class="w-full grid grid-cols-[2fr_1fr_1fr] px-[53px] py-[35px]">
+          <!-- BRAND -->
+          <div class="flex flex-col gap-[15px]">
+            <div class="flex flex-col gap-[5px]">
+              <h1 class="text-white text-[20px] font-bold">Brand</h1>
+              <p class="text-gray-300 text-[13px]">
+                Building amazing products together.
+              </p>
+            </div>
+
+            <!-- SOCIAL ICONS -->
+            <div class="flex items-center gap-3 mt-3">
+              <!-- Instagram -->
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700"
+              >
+                <i class="fa-brands fa-instagram text-white text-sm"></i>
+              </a>
+
+              <!-- YouTube -->
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700"
+              >
+                <i class="fa-brands fa-youtube text-white text-sm"></i>
+              </a>
+
+              <!-- GitHub -->
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700"
+              >
+                <i class="fa-brands fa-github text-white text-sm"></i>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="#"
+                class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700"
+              >
+                <i class="fa-brands fa-linkedin-in text-white text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- QUICK LINKS -->
+          <div class="flex flex-col gap-[15px]">
+            <h2 class="text-white text-[14px] font-semibold">Quick Links</h2>
+
+            <div class="flex flex-col gap-[8px]">
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Home
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                About
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Services
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Contact
+              </a>
+            </div>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="flex flex-col gap-[15px]">
+            <h2 class="text-white text-[14px] font-semibold">Resources</h2>
+
+            <div class="flex flex-col gap-[8px]">
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Docs
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Blog
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Changelog
+              </a>
+
+              <a href="#" class="text-gray-400 text-[12px] hover:text-white">
+                Help
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div
+          class="border-t border-gray-800 px-[53px] py-[15px] flex items-center justify-between"
+        >
+          <p class="text-gray-500 text-[10px]">
+            © 2026 Brand. All rights reserved.
+          </p>
+
+          <div class="flex items-center gap-5">
+            <a href="#" class="text-gray-500 text-[10px] hover:text-white">
+              Privacy
+            </a>
+
+            <a href="#" class="text-gray-500 text-[10px] hover:text-white">
+              Terms
+            </a>
+
+            <a href="#" class="text-gray-500 text-[10px] hover:text-white">
+              Cookies
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

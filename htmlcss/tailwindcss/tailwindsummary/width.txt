@@ -1,0 +1,30 @@
+width
+w-1  → 4px
+w-2  → 8px
+w-4  → 16px
+w-10 → 40px
+w-20 → 80px
+w-40 → 160px
+w-full means width 100 %
+w-1/2 means 50 %
+w-1/3 means parent height /3 
+w-1/6 means parent width /6
+w-screeen means width: 100vw;
+w-[200px] means width: 200px;
+w-xs   = extra small → 320px
+w-sm   = small       → 384px
+w-md   = medium      → 448px
+w-lg   = large       → 512px
+w-xl   = extra large → 576px
+w-2xl  = extra extra large → 672px
+w-3xl  = even larger → 768px
+w-4xl  = larger      → 896px
+w-5xl  = larger      → 1024px
+w-6xl  = larger      → 1152px
+w-7xl  = largest     → 1280px
+w-8xl  → 1440px
+w-9xl  → 1536px
+
+w-min make content narrow as possible as its content 
+w-max make content wide as possible with contet withouth wrapping 
+w-fit fit the contant around the box 

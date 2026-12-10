@@ -1,0 +1,121 @@
+
+text-decoration 
+text-decoration-line 
+underline
+overline
+line-through
+no-underline
+
+<p class="underline">Hello World</p>
+Hello World
+───────────
+<p class="underline overline">
+  Hello
+</p>
+
+───────
+ Hello
+───────
+
+
+text decoration color 
+<p class="underline decoration-red-500">
+  Hello
+</p>
+
+
+
+decoration style 
+
+<p class="underline decoration-solid">
+  Hello
+</p>
+<p class="underline decoration-double">
+  Hello
+</p>
+Hello
+═════
+decoration-solid
+decoration-double
+
+decoration-dotted
+
+decoration-dashed
+decoration-solid
+decoration-wavy
+
+text decoration thickness 
+
+<p class="underline decoration-0">
+  Hello
+</p>
+
+
+decoration-0
+decoration-1
+decoration-2
+decoration-4
+decoration-8
+decoration-[3px]
+decoration-[6px]
+decoration-[0.2em]
+
+
+
+
+text-underline-offset — DISTANCE FROM TEXT
+
+<p class="underline underline-offset-4">
+  Hello
+</p>
+
+Hello
+
+
+─────
+underline-offset-0
+underline-offset-1
+underline-offset-2
+underline-offset-4
+underline-offset-8
+underline-offset-[3px]
+underline-offset-[6px]
+underline-offset-[10px]
+
+
+
+<a
+  class="
+    underline
+    decoration-red-500
+    decoration-wavy
+    decoration-2
+    underline-offset-4
+  "
+>
+  Important Link
+</a>
+
+                 TEXT DECORATION
+                       │
+       ┌───────────────┼────────────────┐
+       ↓               ↓                ↓
+     WHAT?           COLOR?           STYLE?
+       │               │                │
+   underline       decoration-       decoration-
+   overline        red-500           solid
+   line-through                       double
+   no-underline                       dotted
+                                      dashed
+                                      wavy
+
+                       │
+              ┌────────┴────────┐
+              ↓                 ↓
+          THICKNESS           DISTANCE
+              │                 │
+        decoration-2       underline-offset-4
+        decoration-4       underline-offset-8
+        decoration-8       underline-offset-[6px]
+
+

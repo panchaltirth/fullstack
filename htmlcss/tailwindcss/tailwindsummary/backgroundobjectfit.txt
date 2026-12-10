@@ -1,0 +1,84 @@
+object-fit 
+
+
+object-contain
+object-cover
+object-fill
+object-none
+object-scale-down
+
+
+<img
+  src="/photo.jpg"
+  class="w-64 h-40 object-contain"
+/>
+
+
+Show the entire image without cropping it.
+BOX
+┌──────────────────────────────┐
+│                              │
+│      ┌──────────────┐        │
+│      │              │        │
+│      │    IMAGE     │        │
+│      │              │        │
+│      └──────────────┘        │
+│                              │
+└──────────────────────────────┘
+
+The entire image is visible.
+But you may get empty space:
+
+
+<img
+  src="/photo.jpg"
+  class="w-64 h-40 object-cover"
+/>
+Fill the entire box, even if some of the image has to be cropped.
+
+| Class               | What happens                                |
+| ------------------- | ------------------------------------------- |
+| `object-contain`    | Entire image visible, may leave empty space |
+| `object-cover` ⭐    | Entire box filled, image may be cropped     |
+| `object-fill`       | Image stretched to box                      |
+| `object-none`       | Original size, don't fit                    |
+| `object-scale-down` | Original size if possible, otherwise shrink |
+
+contain → DON'T CROP
+cover   → CROP IF NECESSARY
+fill    → STRETCH
+none    → DON'T RESIZE
+scale-down → RESIZE ONLY IF NECESSARY
+
+
+object-position 
+object-top-left
+object-top
+object-top-right
+
+object-left
+object-center
+object-right
+
+object-bottom-left
+object-bottom
+object-bottom-right
+
+┌──────────────────────────────┐
+│ top-left    top    top-right │
+│                              │
+│ left       center       right│
+│                              │
+│bottom-left bottom bottom-right│
+└──────────────────────────────┘
+object-[50%_50%]
+object-[50%_20%]
+object-[0%_0%]
+object-[100%_100%]
+X → horizontal
+Y → vertical
+object-[20px_30px]
+
+
+
+=========================================

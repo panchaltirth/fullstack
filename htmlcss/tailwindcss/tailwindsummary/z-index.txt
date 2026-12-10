@@ -1,0 +1,134 @@
+
+z-index 
+z-0
+z-10
+z-20
+z-30
+z-40
+z-50
+higher z-index
+      ↑
+      │
+z-30  │  🟥 front
+z-20  │  🟦
+z-10  │  🟩
+z-0   │  🟨 back
+      ↓
+lower z-index
+<div class="z-[100]"></div>
+
+
+<div class="relative">
+
+    <div class="absolute left-10 top-10 z-10">
+        A
+    </div>
+
+    <div class="absolute left-20 top-20 z-20">
+        B
+    </div>
+
+</div>
+so moer the no of z index the more on top it is
+        ┌───────────────┐
+        │ A             │
+        │       ┌───────┼────────┐
+        │       │   B   │        │
+        └───────┼───────┘        │
+                └─────────────────┘
+
+
+                       TOP
+        ↑
+
+z-50
+z-20
+z-10
+z-0
+----------------
+-z-10
+-z-20
+        ↓
+      LOWER
+
+      <div class="relative">
+
+    <div class="absolute inset-0 -z-10">
+        Decorative background
+    </div>
+
+    <div class="relative z-0">
+        Actual content
+    </div>
+
+</div>
+
+┌────────────────────────────┐
+│  ✨ Decorative background  │
+│                            │
+│     ┌──────────────┐       │
+│     │    CONTENT   │       │
+│     └──────────────┘       │
+│                            │
+└────────────────────────────┘
+
+
+
+<div class="z-[100]">
+
+
+
+<nav class="fixed top-0 left-0 right-0 z-50">
+    Navbar
+</nav>
+
+
+                z-50
+┌──────────────────────────────┐
+│           NAVBAR             │
+└──────────────────────────────┘
+
+          PAGE CONTENT
+────────────────────────────────
+────────────────────────────────
+
+
+
+<div class="fixed inset-0 z-50">
+    ...
+</div>
+┌────────────────────────────────┐
+│       DARK OVERLAY             │
+│                                │
+│       ┌──────────────┐         │
+│       │    MODAL     │         │
+│       │              │         │
+│       └──────────────┘         │
+│                                │
+└────────────────────────────────┘
+
+
+
+<div class="relative">
+    <button>Profile</button>
+
+    <div class="absolute top-full left-0 z-20">
+        <div>Account</div>
+        <div>Settings</div>
+        <div>Logout</div>
+    </div>
+</div>
+
+
+       Profile
+          ↓
+     ┌──────────────┐
+     │ Account       │
+     │ Settings      │  z-20
+     │ Logout        │
+     └──────────────┘
+
+
+
+
+

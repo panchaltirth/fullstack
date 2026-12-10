@@ -1,0 +1,81 @@
+
+
+dipslay block 
+<div class="block w-40 h-20">Box 1</div>
+
+<span class="block bg-blue-200">
+  Hello
+</span>
+
+
+display inline 
+<span class="inline w-40 h-20">Box 1</span>
+inline
+→ stays in the same line
+→ width/height don't behave like block dimensions
+display inline block 
+<span class="inline-block w-40 h-20">Box 1</span>
+inline-block
+→ stays in line when space is available
+→ width works
+→ height works
+→ if there isn't enough horizontal space,
+  it can move to the next line
+
+
+display hidden 
+<div class="hidden w-40 h-20">
+  Box 2
+</div>
+→ element disappears
+→ space disappears
+
+
+
+
+
+visiblity 
+<div class="grid grid-cols-3 gap-4">
+    <div>01</div>
+    <div class="invisible">02</div>
+    <div>03</div>
+</div>
+┌──────┐  ┌──────┐  ┌──────┐
+│  01  │  │      │  │  03  │
+└──────┘  └──────┘  └──────┘
+            ↑
+          02 exists
+          but invisible
+
+          <div class="hidden">02</div>
+          Before:
+
+┌────┐ ┌────┐ ┌────┐
+│ 01 │ │ 02 │ │ 03 │
+└────┘ └────┘ └────┘
+
+
+hidden:
+
+┌────┐ ┌────┐
+│ 01 │ │ 03 │
+└────┘ └────┘
+
+hidden
+↓
+gone from layout
+
+
+invisible
+↓
+gone visually
+BUT
+space remains
+| Tailwind    | CSS                    | Visible? | Space remains? | Main use                       |
+| ----------- | ---------------------- | -------: | -------------: | ------------------------------ |
+| `visible`   | `visibility: visible`  |        ✅ |              ✅ | Show/restore element           |
+| `invisible` | `visibility: hidden`   |        ❌ |              ✅ | Hide visually, preserve layout |
+| `collapse`  | `visibility: collapse` |        ❌ |    Specialized | Table rows/columns             |
+| `hidden`    | `display: none`        |        ❌ |              ❌ | Remove from layout             |
+
+

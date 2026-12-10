@@ -1,0 +1,68 @@
+list style position 
+list-style-type      → WHAT is the marker?
+list-style-position  → WHERE is the marker?
+list-style-image     → USE AN IMAGE as the marker
+
+
+<ul class="list-disc">
+  <li>Home</li>
+  <li>About</li>
+  <li>Contact</li>
+</ul>
+
+• Home
+• About
+• Contact
+
+
+<ol class="list-decimal">
+  <li>Install Node.js</li>
+  <li>Create project</li>
+  <li>Run application</li>
+</ol>
+
+1. Install Node.js
+2. Create project
+3. Run application
+
+
+list-style-position
+
+list-inside
+list-outside
+
+<ul class="list-disc list-outside">
+  <li>
+    This is a very long list item that wraps onto another line.
+  </li>
+</ul>
+• This is a very long list item that
+  wraps onto another line.
+
+  <ul class="list-disc list-inside">
+  <li>
+    This is a very long list item that wraps onto another line.
+  </li>
+</ul>
+  • This is a very long list item that
+    wraps onto another line.
+
+    list-outside → marker outside the content
+list-inside → marker inside the content
+
+
+
+list-style-image
+
+<ul class="list-image-[url(/img/checkmark.png)]">
+  <li>React</li>
+  <li>Node.js</li>
+  <li>MongoDB</li>
+</ul>
+
+✓ React
+✓ Node.js
+✓ MongoDB
+
+
+===================================================================================

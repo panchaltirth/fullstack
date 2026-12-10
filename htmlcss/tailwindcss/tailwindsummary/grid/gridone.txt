@@ -1,0 +1,712 @@
+<div class="grid">
+  <div>01</div>
+  <div>02</div>
+  <div>03</div>
+</div>
+
+grid-template-column 
+grid-cols-1
+grid-cols-2
+grid-template-columns: repeat(3, minmax(0, 1fr));
+
+custom values 
+grid-cols-[200px_1fr]
+grid-cols-[1fr_2fr]
+grid-cols-[100px_300px_1fr]
+
+<div class="grid grid-cols-3">
+  <div>01</div>
+  <div>02</div>
+  <div>03</div>
+  <div>04</div>
+  <div>05</div>
+  <div>06</div>
+</div>
+┌────────┬────────┬────────┐
+│   01   │   02   │   03   │
+├────────┼────────┼────────┤
+│   04   │   05   │   06   │
+└────────┴────────┴────────┘
+
+<div class="grid grid-cols-[200px_1fr]">
+┌──────────────┬─────────────────────────┐
+│   200px      │         remaining       │
+│   Sidebar    │          Content        │
+└──────────────┴─────────────────────────┘
+
+
+<div class="grid grid-cols-[repeat(3,minmax(200px,1fr))]">
+minimum = 200px
+maximum = 1fr
+
+
+grid-template-columns:
+  repeat(auto-fit, minmax(250px, 1fr));
+  browser automtically deicdes how many columns can fit 
+
+  ┌──────┬──────┬──────┬──────┐
+│  1   │  2   │  3   │  4   │
+└──────┴──────┴──────┴──────┘
+┌────────┬────────┬────────┐
+│   1    │   2    │   3    │
+└────────┴────────┴────────┘
+┌─────────────┐
+│      1      │
+├─────────────┤
+│      2      │
+├─────────────┤
+│      3      │
+└─────────────┘
+
+<div class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+mobile = 1
+tablet = 2
+desktop = 4
+
+grid-cols-3
+3 equal flexible columns
+
+1fr | 1fr | 1fr
+
+
+grid-cols-[300px_1fr_200px]
+fixed | flexible | fixed
+
+300px |   1fr    | 200px
+
+
+
+grid-template-columns: repeat(3, minmax(0, 1fr));
+create three columns with space of maximum = 1fr and they should shrink to minimum width of 0px
+repeat(3, minmax(200px, 1fr))
+Create exactly 3 columns, but each column cannot become narrower than 200px.
+
+repeat(auto-fit, minmax(250px, 1fr))
+Create as many columns as can fit, with each column being at least 250px
+1200 / 250 ≈ 4
+
+┌────────┬────────┬────────┬────────┐
+│        │        │        │        │
+│   1    │   2    │   3    │   4    │
+└────────┴────────┴────────┴────────┘
+800 / 250 ≈ 3
+
+┌────────┬────────┬────────┐
+│   1    │   2    │   3    │
+└────────┴────────┴────────┘
+500 / 250 = 2
+
+┌──────────┬──────────┐
+│    1     │    2     │
+└──────────┴──────────┘
+300 / 250 = 1
+
+┌──────────────────────┐
+│          1           │
+└──────────────────────┘
+
+repeat(3, ...)
+      ↓
+"I want EXACTLY 3 columns."
+
+repeat(auto-fit, ...)
+      ↓
+"Fit as many columns as possible
+and collapse empty tracks."
+
+repeat(auto-fill, ...)
+      ↓
+"Fill the row with as many tracks
+as possible, even if some are empty."
+minmax(200px, 1fr)
+       ↓
+minimum 200px
+maximum 1fr
+=============================================================================================================
+
+grid-template-rows
+grid-rows-1
+grid-rows-2
+grid-rows-3
+grid-rows-4
+grid-rows-[100px_200px_1fr]
+grid-rows-12
+
+
+<div class="grid grid-flow-col grid-rows-3 gap-4">
+  <div>A</div>
+  <div>B</div>
+  <div>C</div>
+  <div>D</div>
+  <div>E</div>
+  <div>F</div>
+</div>
+┌──────┬──────┐
+│  A   │  D   │
+├──────┼──────┤
+│  B   │  E   │
+├──────┼──────┤
+│  C   │  F   │
+└──────┴──────┘
+
+
+
+<div class="grid grid-rows-[100px_1fr_80px]">
+┌────────────────────────┐
+│                        │
+│       HEADER           │ 100px
+│                        │
+├────────────────────────┤
+│                        │
+│                        │
+│       CONTENT          │ 1fr
+│                        │
+│                        │
+├────────────────────────┤
+│       FOOTER           │ 80px
+└────────────────────────┘
+
+
+<div class="grid h-screen grid-rows-[70px_1fr_50px]">
+  <header>Header</header>
+
+  <main>Content</main>
+
+  <footer>Footer</footer>
+</div>
+
+┌──────────────────────────────┐
+│           HEADER             │ 70px
+├──────────────────────────────┤
+│                              │
+│                              │
+│           MAIN               │ 1fr
+│                              │
+│                              │
+├──────────────────────────────┤
+│           FOOTER             │ 50px
+└──────────────────────────────┘
+
+
+
+=============================================================================================================
+grid area 
+Grid Column Span 
+col-span-1
+col-span-2
+col-span-3
+...
+col-span-12
+
+<div class="grid grid-cols-3">
+
+  <div class="col-span-2">
+    A
+  </div>
+
+  <div>
+    B
+  </div>
+
+</div>
+┌──────────────────────┬──────────┐
+│          A           │    B     │
+│      2 columns       │ 1 column │
+└──────────────────────┴──────────┘
+
+
+col-span-full
+<div class="col-span-full">
+  Header
+</div>
+┌────────────────────────────────┐
+│            HEADER              │
+├────────────────┬───────────────┤
+│      A         │      B        │
+└────────────────┴───────────────┘
+
+
+
+<div class="grid min-h-screen grid-cols-[250px_1fr] grid-rows-[70px_1fr]">
+  <header class="col-span-2">
+    Header
+  </header>
+
+  <aside>
+    Sidebar
+  </aside>
+
+  <main>
+    Main
+  </main>
+</div>
+                 70px
+┌─────────────────────────────────────┐
+│               HEADER                │
+├──────────────┬──────────────────────┤
+│              │                      │
+│   SIDEBAR    │        MAIN          │
+│    250px     │        1fr           │
+│              │                      │
+│              │                      │
+└──────────────┴──────────────────────┘
+
+
+
+<div class="grid grid-cols-4 gap-4">
+  <div class="col-span-2">A</div>
+  <div>B</div>
+  <div>C</div>
+</div>
+┌──────────────┬──────┬──────┐
+│      A       │  B   │  C   │
+│    2 cols    │      │      │
+└──────────────┴──────┴──────┘
+
+
+<div class="grid grid-cols-4">
+  <div class="col-span-3">A</div>
+  <div>B</div>
+</div>
+┌──────────────────────┬──────┐
+│          A           │  B   │
+│        3 cols        │      │
+└──────────────────────┴──────┘
+
+
+<div class="grid grid-cols-4">
+  <div class="col-span-full">
+    Header
+  </div>
+
+  <div>A</div>
+  <div>B</div>
+  <div>C</div>
+  <div>D</div>
+</div>
+
+┌────────────────────────────────┐
+│             HEADER             │
+├────────┬────────┬────────┬─────┤
+│   A    │   B    │   C    │  D  │
+└────────┴────────┴────────┴─────┘
+
+
+============================================================================================================
+Column Start / End
+col-start-1
+col-start-2
+col-start-3
+...
+col-start-13
+
+col-end-1
+col-end-2
+...
+col-end-13
+
+
+<div class="grid grid-cols-4">
+
+  <div class="col-start-2 col-end-4">
+    A
+  </div>
+
+</div>
+
+Grid columns:
+
+│ 1 │ 2 │ 3 │ 4 │
+
+    ┌─────────┐
+    │    A    │
+    └─────────┘
+      ↑     ↑
+    start  end
+
+
+
+
+<div class="grid grid-cols-4">
+  <div class="col-start-3">A</div>
+</div>
+
+┌──────┬──────┬──────┬──────┐
+│      │      │  A   │      │
+└──────┴──────┴──────┴──────┘
+              ↑
+           starts C3
+
+
+
+           <div class="grid grid-cols-6 gap-4">
+  <div class="col-start-2 col-span-4">
+    A
+  </div>
+</div>
+
+6 columns total
+
+start at column line 2
+span 4 columns
+
+        columns
+       1  2  3  4  5  6
+       │  │  │  │  │  │  │
+       ├──┼──┼──┼──┼──┼──┤
+          └────────────┘
+               A
+             4 cols
+             ┌────┬────────────────────────┬────┐
+│    │            A           │    │
+│    │          4 cols        │    │
+└────┴────────────────────────┴────┘
+
+
+<div class="grid grid-cols-6">
+  <div class="col-start-2 col-end-5">
+    A
+  </div>
+</div>
+
+1    2    3    4    5    6    7
+│    │    │    │    │    │    │
+     ↑              ↑
+   START            END
+
+
+   <div class="grid grid-cols-6">
+  <div class="col-start-1 col-end-7">
+    Full width
+  </div>
+</div>
+
+1    2    3    4    5    6    7
+│    │    │    │    │    │    │
+↑                             ↑
+START                         END
+
+
+col-span
+   ↓
+HOW MANY columns?
+
+col-start
+   ↓
+WHERE does it START?
+
+col-end
+   ↓
+WHERE does it END?
+
+
+<div class="col-start-2 col-span-3">
+START = line 2
+SPAN  = 3 columns
+
+
+<div class="col-start-2 col-end-5">
+START = line 2
+END   = line 5
+
+
+
+<div class="grid grid-cols-4 gap-4">
+
+  <div class="col-span-full">
+    Dashboard Header
+  </div>
+
+  <div class="col-span-2">
+    Revenue
+  </div>
+
+  <div class="col-span-2">
+    Users
+  </div>
+
+  <div class="col-span-3">
+    Sales Chart
+  </div>
+
+  <div>
+    Notifications
+  </div>
+
+</div>
+
+┌─────────────────────────────────────────┐
+│             DASHBOARD HEADER            │
+├──────────────────────┬──────────────────┤
+│       REVENUE        │      USERS       │
+├───────────────────────────────┬─────────┤
+│                               │         │
+│          SALES CHART          │  NOTIF  │
+│            3 cols             │         │
+└───────────────────────────────┴─────────┘
+
+
+============================================================================================================
+Grid Row Span
+
+row-span-1
+row-span-2
+row-span-3
+...
+row-span-12
+row-span-full
+
+
+<div class="grid grid-cols-3">
+
+  <div class="row-span-2">
+    A
+  </div>
+
+  <div>B</div>
+  <div>C</div>
+
+  <div>D</div>
+  <div>E</div>
+
+</div>
+
+┌────────┬────────┬────────┐
+│        │   B    │   C    │
+│   A    ├────────┼────────┤
+│        │   D    │   E    │
+└────────┴────────┴────────┘
+
+<div class="grid grid-rows-4">
+  <div class="row-span-1">A</div>
+</div>
+┌──────────────┐
+│      A       │ ← Row 1
+├──────────────┤
+│              │ ← Row 2
+├──────────────┤
+│              │ ← Row 3
+├──────────────┤
+│              │ ← Row 4
+└──────────────┘
+
+<div class="grid grid-rows-4">
+  <div class="row-span-2">A</div>
+</div>
+┌──────────────┐
+│              │
+│      A       │
+│              │
+├──────────────┤
+│              │
+│      A       │
+│              │
+├──────────────┤
+│              │
+├──────────────┤
+│              │
+└──────────────┘
+
+<div class="grid grid-rows-4">
+  <div class="row-span-3">A</div>
+</div>
+┌──────────────┐
+│              │
+│              │
+│      A       │
+│              │
+├──────────────┤
+│              │
+│      A       │
+│              │
+├──────────────┤
+│              │
+│      A       │
+│              │
+├──────────────┤
+│              │
+└──────────────┘
+
+<div class="row-span-full">
+  A
+</div>
+
+┌──────┬────────────────────┐
+│      │                    │
+│      │                    │
+│  A   │       Content      │
+│      │                    │
+│      │                    │
+│      │                    │
+└──────┴────────────────────┘
+
+
+<div class="grid grid-cols-4 grid-rows-4 gap-4">
+
+  <aside class="col-span-1 row-span-full">
+    Sidebar
+  </aside>
+
+  <main class="col-span-3">
+    Main content
+  </main>
+
+</div>
+
+
+
+
+<div class="grid grid-cols-4 grid-rows-4 gap-4">
+
+  <aside class="col-span-1 row-span-full">
+    Sidebar
+  </aside>
+
+  <main class="col-span-3">
+    Main content
+  </main>
+
+</div>
+
+┌──────────┬─────────────────────────────┐
+│          │                             │
+│          │          MAIN               │
+│          │                             │
+│ SIDEBAR  ├─────────────────────────────┤
+│          │          CONTENT            │
+│          │                             │
+│          ├─────────────────────────────┤
+│          │          CONTENT            │
+│          │                             │
+└──────────┴─────────────────────────────┘
+
+
+
+<div class="grid grid-rows-4">
+  <div class="row-start-2">
+    A
+  </div>
+</div>
+
+1
+│
+├──────────────
+│
+2 ← A starts here
+│
+├──────────────
+│      A
+├──────────────
+│
+3
+│
+├──────────────
+│
+4
+│
+├──────────────
+│
+5
+
+<div class="row-start-3">
+  A
+</div>
+
+
+1 ─────────────
+2 ─────────────
+3 ─────── A ← START
+4 ─────────────
+5 ─────────────
+
+
+<div class="grid grid-rows-6">
+
+  <div class="row-start-2 row-span-3">
+    A
+  </div>
+
+</div>
+
+
+
+<div class="row-start-2 row-end-5">
+  A
+</div>
+
+1 ─────────────
+
+2 ───── START
+    │
+    │
+3 ──│─────────
+    │    A
+4 ──│─────────
+    │
+5 ───── END
+
+6 ─────────────
+
+
+
+<div class="grid grid-cols-4 grid-rows-4 gap-4">
+  <header class="col-span-4 row-span-1">
+    Header
+  </header>
+
+  <aside class="col-span-1 row-span-3">
+    Sidebar
+  </aside>
+
+  <main class="col-span-3 row-span-3">
+    Main
+  </main>
+
+</div>
+
+
+| Horizontal      | Vertical        |
+| --------------- | --------------- |
+| `col-span-2`    | `row-span-2`    |
+| `col-span-full` | `row-span-full` |
+| `col-start-2`   | `row-start-2`   |
+| `col-end-5`     | `row-end-5`     |
+
+
+
+==============================================================================================================
+
+
+grid-flow-row
+A → B → C
+D → E → F
+
+
+
+grid-flow-col
+A → D
+↓   ↓
+B → E
+↓   ↓
+C → F
+ROW FLOW                 COLUMN FLOW
+
+┌───┬───┬───┐            ┌───┬───┐
+│ A │ B │ C │            │ A │ D │
+├───┼───┼───┤            ├───┼───┤
+│ D │ E │ F │            │ B │ E │
+└───┴───┴───┘            ├───┼───┤
+                         │ C │ F │
+                         └───┴───┘
+
+
+| Tailwind              | CSS                            | Meaning               |
+| --------------------- | ------------------------------ | --------------------- |
+| `grid-flow-row`       | `grid-auto-flow: row`          | Fill row-by-row       |
+| `grid-flow-col`       | `grid-auto-flow: column`       | Fill column-by-column |
+| `grid-flow-dense`     | `grid-auto-flow: dense`        | Dense packing         |
+| `grid-flow-row-dense` | `grid-auto-flow: row dense`    | Row flow + dense      |
+| `grid-flow-col-dense` | `grid-auto-flow: column dense` | Column flow + dense   |
+
+
+

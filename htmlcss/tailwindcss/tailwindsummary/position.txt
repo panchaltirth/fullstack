@@ -1,0 +1,105 @@
+position 
+static
+relative
+absolute
+fixed
+sticky
+
+<div class="static">
+position: static;
+
+<div class="relative">
+position: relative;
+
+<div class="absolute">
+position: absolute;
+
+<div class="fixed">
+position: fixed;
+
+<div class="sticky">
+position: sticky;
+
+now when poistion is relative asbolute fixed and stickyyou can use top bottom left right 
+top/bottom
+top-0
+top-1 - 4px 
+top-4-16px
+top-[37px]
+top-full  as per parent height
+top-1/2 - 50% parenthegith  /2 
+top-auto
+top-[100vh] - 100vh of viewport height
+
+left/right 
+left-0
+left-1        → 4px
+left-4        → 16px
+left-[37px]   → 37px
+left-full     → 100% of containing block width
+left-1/2      → 50% of containing block width
+left-auto     → auto
+left-[100vw]  → 100vw of viewport width
+
+top=> pushse down 
+left => pushse to right
+right => pushse to left
+bottom => pushse up
+
+
+to stretch elemetn horizontal  <div class="absolute left-0 right-0">
+to stretch eement vertically <div class="absolute top-0 bottom-0">
+
+in position relative it preserves origilaspce and moves from its original position
+The element stays in the normal layout, and top/right/bottom/left move it from its original position.
+<div class="relative top-10">
+position: relative;
+in position absolute 
+The element is removed from normal flow and positioned relative to its nearest positioned ancestor.
+
+<div class="relative">
+    <div class="absolute top-0 right-0">
+        X
+    </div>
+</div>
+
+position fixed 
+positions the element relative to the viewport and it stays there when you scroll.
+<div class="fixed top-0 right-0">
+  Box
+</div>
+position sticky 
+it sticks when scrolling
+<div class="sticky top-0">
+  Navbar
+</div>
+
+
+
+
+      inset 
+inset is shorthand for top bottom right left 
+inset-0 means 
+top: 0;
+right: 0;
+bottom: 0;
+left: 0;
+inset-0
+inset-1    → 4px
+inset-2    → 8px
+inset-full → 100%
+inset-1/2    → 50%
+inset-x-0   → left and right 0
+inset-y-0   → top and bottom 0
+inset-auto
+inset-[37px]
+also inset stretches the elment
+inset-0 child stretches left → right AND top → bottom.
+inset-x-0 → stretch LEFT ↔ RIGHT
+inset-y-0
+<div class="relative">
+  <div class="absolute inset-0">
+  Take this absolutely positioned element and make it cover the entire parent.
+
+
+

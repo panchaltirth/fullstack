@@ -1,0 +1,56 @@
+
+     font family 
+     <p class="font-sans">Hello World</p>
+<p class="font-serif">Hello World</p>
+<p class="font-mono">Hello World</p>
+
+
+font-size 
+
+Controls how large the characters are.
+text-xs   → 12px
+text-sm   → 14px
+text-base → 16px
+text-lg   → 18px
+text-xl   → 20px
+text-2xl  → 24px
+text-3xl  → 30px
+text-4xl  → 36px
+text-5xl  → 48px
+text-6xl  → 60px
+text-7xl  → 72px
+text-8xl  → 96px
+text-9xl  → 128px
+text-[14px]
+
+<p class="text-[14px]">
+  Hello
+</p>
+
+font-weight 
+font-thin       → 100
+font-extralight  → 200
+font-light      → 300
+font-normal     → 400
+font-medium     → 500
+font-semibold   → 600
+font-bold       → 700
+font-extrabold  → 800
+font-black      → 900
+
+
+<p class="font-light">Light</p>
+<p class="font-normal">Normal</p>
+<p class="font-medium">Medium</p>
+<p class="font-semibold">Semi Bold</p>
+<p class="font-bold">Bold</p>
+<p class="font-black">Black</p>
+
+font-style 
+<p class="italic">
+  This is italic
+</p>
+
+<p class="not-italic">
+  This is not italic
+</p>

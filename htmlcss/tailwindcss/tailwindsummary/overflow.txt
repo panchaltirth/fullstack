@@ -1,0 +1,92 @@
+
+overflow 
+
+Parent
+width: 200px
+height: 100px
+
+width: 400px
+height: 300px
+┌────────────────────┐
+│                    │
+│   PARENT           │
+│   ┌────────────┐   │
+│   │            │   │
+│   │   CHILD    │───────────>
+│   │            │   │
+│   └────────────┘   │
+│                    │
+└────────────────────┘
+
+
+overflow-visible
+<div class="w-40 h-20 overflow-visible">
+  This is a lot of content that is bigger than the box.
+</div>
+┌────────────────┐
+│ This is a lot  │
+│ of content     │
+└────────────────┘
+  that continues
+  outside the box
+  ↓
+  ↓
+
+overflow-hidden
+<div class="w-40 h-20 overflow-hidden">
+  This content is too large for the box.
+</div>
+┌────────────────┐
+│ This content   │
+│ is too large   │
+└────────────────┘
+The extra content exists, but you can't see it.
+
+
+
+overflow-clip
+<div class="w-40 h-20 overflow-clip">
+  Too much content...
+</div>
+It also clips overflowing content, but it's slightly stricter than hidden.
+
+
+overflow-auto
+<div class="w-40 h-20 overflow-auto">
+  Lots and lots and lots and lots of content...
+</div>
+
+The browser adds scrollbars only when necessary.
+
+overflow-scroll
+<div class="w-40 h-20 overflow-scroll">
+  Content
+</div>
+auto
+→ scrollbar ONLY if needed
+
+scroll
+→ scrolling mechanism always enabled
+→ scrollbar generally shown
+
+
+now overflow horizontal and vertical
+overflow-x-visible
+overflow-x-hidden
+overflow-x-clip
+overflow-x-auto
+overflow-x-scroll
+
+←──────────── X ────────────→
+<div class="w-40 overflow-x-auto">
+
+overflow-vertical 
+overflow-y-visible
+overflow-y-hidden
+overflow-y-clip
+overflow-y-auto
+overflow-y-scroll
+<div class="h-40 overflow-y-auto">
+
+you can also combine 
+<div class="overflow-x-auto overflow-y-hidden">

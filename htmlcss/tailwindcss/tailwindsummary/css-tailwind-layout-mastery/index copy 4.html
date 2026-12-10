@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Three Equal Feature Cards</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- PAGE -->
+    <div id="app" class="min-h-screen w-full bg-white">
+      <!-- HEADER -->
+      <div class="w-full flex flex-col items-center text-center pt-[60px]">
+        <h1 class="text-[28px] font-bold text-gray-900">Our Features</h1>
+
+        <p class="text-[13px] text-gray-500 mt-2">
+          Everything you need to build amazing products
+        </p>
+      </div>
+
+      <!-- FEATURES GRID -->
+      <div class="w-[900px] mx-auto mt-[40px] grid grid-cols-3 gap-[20px]">
+        <!-- FEATURE 1 -->
+        <div
+          class="border border-gray-200 rounded-xl bg-white p-6 flex flex-col items-center text-center shadow-sm"
+        >
+          <!-- ICON -->
+          <div
+            class="w-[45px] h-[45px] rounded-full bg-blue-100 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-bolt text-blue-600"></i>
+          </div>
+
+          <!-- TITLE -->
+          <h2 class="text-[17px] font-bold text-gray-900 mt-4">Fast</h2>
+
+          <!-- DESCRIPTION -->
+          <p class="text-[12px] text-gray-500 mt-2">
+            Lightning fast performance.
+          </p>
+        </div>
+
+        <!-- FEATURE 2 -->
+        <div
+          class="border border-gray-200 rounded-xl bg-white p-6 flex flex-col items-center text-center shadow-sm"
+        >
+          <!-- ICON -->
+          <div
+            class="w-[45px] h-[45px] rounded-full bg-green-100 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-shield-halved text-green-600"></i>
+          </div>
+
+          <!-- TITLE -->
+          <h2 class="text-[17px] font-bold text-gray-900 mt-4">Secure</h2>
+
+          <!-- DESCRIPTION -->
+          <p class="text-[12px] text-gray-500 mt-2">
+            Your data is always safe.
+          </p>
+        </div>
+
+        <!-- FEATURE 3 -->
+        <div
+          class="border border-gray-200 rounded-xl bg-white p-6 flex flex-col items-center text-center shadow-sm"
+        >
+          <!-- ICON -->
+          <div
+            class="w-[45px] h-[45px] rounded-full bg-red-100 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-circle-check text-red-500"></i>
+          </div>
+
+          <!-- TITLE -->
+          <h2 class="text-[17px] font-bold text-gray-900 mt-4">Reliable</h2>
+
+          <!-- DESCRIPTION -->
+          <p class="text-[12px] text-gray-500 mt-2">99.9% uptime guaranteed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+min() ⭐⭐⭐⭐⭐
+Returns the smaller value.
+min(100%, 500px)
+<div class="w-[min(100%,500px)]">
+If parent is:
+400px
+then:
+min(400px, 500px)
+→ 400px
+If parent is:
+800px
+then:
+min(800px, 500px)
+→ 500px
+So:
+w-[min(100%,500px)]
+means:
+"Use 100% width, but never become wider than 500px."
+
+max() ⭐⭐⭐⭐⭐
+
+Returns the larger value.
+max(50%, 300px)
+If parent = 400px:
+50% = 200px
+max(200px, 300px)
+→ 300px
+If parent = 800px:
+50% = 400px
+max(400px, 300px)
+→ 400px
+"Never let my width go below 300px."
+
+
+clamp()
+clamp(minimum, preferred, maximum)
+<h1 class="text-[clamp(24px,5vw,64px)]">
+small screen
+→ 24px
+
+medium screen
+→ grows with 5vw
+
+large screen
+→ stops at 64px
+
+
+minmax()
+minmax(minimum, maximum)
+<div class="grid grid-cols-[minmax(200px,1fr)]">
+minimum = 200px
+maximum = 1fr
+but won't go below 200px under normal track sizing.
+
+
+auto-fit
+Usually combined with repeat() + minmax().
+<div class="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+Meaning:
+Create as many columns as can fit, with each column being at least 250px.
+
+Wide screen:
+┌──────┬──────┬──────┬──────┐
+│  01  │  02  │  03  │  04  │
+└──────┴──────┴──────┴──────┘
+Smaller:
+┌──────────┬──────────┐
+│    01    │    02    │
+├──────────┼──────────┤
+│    03    │    04    │
+└──────────┴──────────┘
+Even smaller:
+┌──────────────┐
+│      01      │
+├──────────────┤
+│      02      │
+├──────────────┤
+│      03      │
+└──────────────┘
+No explicit sm:, md:, lg: is required for this particular behavior.
+
+
+
+min-content
+CSS intrinsic sizing keyword.
+<div class="w-[min-content]">
+"What's the smallest size this content can take?"
+
+
+
+<div class="w-[max-content]">
+How wide would this content like to be if wrapping weren't imposed?
+
+w-min
+w-max
+w-fit
+
+
+width: min(100%, 500px);
+100% is allowed, but maximum becomes 500px.
+
+
+width: max(50%, 300px);
+50% is allowed, but it won't go below 300px.

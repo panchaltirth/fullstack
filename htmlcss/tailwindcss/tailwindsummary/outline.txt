@@ -1,0 +1,136 @@
+
+
+
+          outline 
+OUTLINE
+│
+├── width
+├── style
+├── color
+└── offset
+
+
+          <button class="outline-2">
+
+          outline width = 2px
+
+
+          <button class="outline-4">
+
+          outline width = 4px
+
+
+          <div class="outline-[3px]">
+
+outline
+outline-0
+outline-2
+outline-4
+outline-8
+outline-[3px]
+
+
+            outline-solid
+outline-dashed
+outline-dotted
+outline-double
+outline-none
+outline-hidden
+
+outline color 
+
+<button class="
+  outline-2
+  outline-blue-500
+">
+  Save
+</button>
+
+
+
+
+
+<button class="outline-offset-0">
+
+<button class="
+  outline-2
+  outline-blue-500
+  outline-offset-2
+">
+
+outline-2
+     ↓
+how thick?
+
+outline-blue-500
+     ↓
+what color?
+
+outline-offset-2
+     ↓
+how far away?
+
+
+
+
+<button class="
+  outline-none
+  focus:outline-2
+  focus:outline-blue-500
+  focus:outline-offset-2
+">
+  Save
+</button>
+
+
+
+OUTLINE WIDTH
+────────────────────────
+
+outline
+outline-2
+outline-4
+outline-[3px]
+
+
+OUTLINE STYLE
+────────────────────────
+
+outline-solid
+outline-dashed
+outline-dotted
+outline-double
+outline-none
+outline-hidden
+
+
+OUTLINE COLOR
+────────────────────────
+
+outline-blue-500
+outline-red-500
+outline-gray-500
+outline-blue-500/50
+outline-[#243c5a]
+
+
+OUTLINE OFFSET
+────────────────────────
+
+outline-offset-0
+outline-offset-1
+outline-offset-2
+...
+outline-offset-[3px]
+outline-offset-[10px]
+
+RESPONSIVE
+────────────────────────
+
+md:outline-2
+lg:outline-4
+
+md:outline-dashed
+
+md:outline-blue-500
+

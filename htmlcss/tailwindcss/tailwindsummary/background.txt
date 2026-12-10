@@ -1,0 +1,104 @@
+bacground classses 
+background color 
+bg-white
+bg-transparent
+bg-red-50
+50   → lightest
+100
+200
+300
+400
+500  → middle/base
+600
+700
+800
+900
+950  → darkest
+
+background image 
+<div class="bg-[url(/img/mountains.jpg)]"></div>
+remove image 
+bg-none 
+
+
+background position 
+bg-top
+bg-top-right
+bg-right
+bg-bottom-right
+bg-bottom
+bg-bottom-left
+bg-left
+bg-top-left
+bg-center
+
+┌─────────────────────────────┐
+│ top-left   top   top-right  │
+│                             │
+│ left       center     right │
+│                             │
+│ bottom-left bottom bottom-right
+└─────────────────────────────┘
+you can also give percrante values
+bg-[50%_50%] 
+first value horizontal second vertical 
+means background div 1000px then 50% will be 500px so from both side 250px and from top bottom 250px if height 1000ox
+bg-center
+50% 50%
+bg-bottom
+50% 100%
+Bottom center
+bg-left
+0% 50%
+Left center
+bg-right
+100% 50%
+Right center
+bg-left-top
+0% 0%
+Top-left
+bg-right-top
+100% 0%
+Top-right
+bg-left-bottom
+0% 100%
+Bottom-left
+bg-right-bottom
+100% 100%
+Bottom-right
+
+pixel based value 
+bg-[20px_30px]
+first value horizontal second vertical 
+
+
+
+
+background size 
+bg-cover 
+cover whole container even if the image gets cropped 
+bg-contain 
+show the entire image leacing empty space if necessary 
+bg-auto use deafult size 
+bg-size[300px]
+bg-size-[300px_200px]
+width 300px height 200px
+bg-size-[50%,50%]
+width 50% height 50%
+bg-size-[50%_auto]
+width 50% height auto
+
+
+background attachment shows how bg image works when something scrolls 
+bg-fixed bg image remains fixed content moves but bg image fixed 
+bg-local Background scrolls with the element's content
+bg-scroll Background scrolls with the element/page 
+
+
+      bacgkround repeat 
+      bg-repeat means sall image will be repeated 
+      bg-repeat-x means image will be repeated horizontally
+      bg-repeat-y means image will be repeated vertically
+      bg-no-repeat means image will not be repeated
+      bg-repeat-space means 
+bg-repeat-round 

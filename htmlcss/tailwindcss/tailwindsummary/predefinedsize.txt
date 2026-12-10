@@ -1,0 +1,31 @@
+container class 
+| Breakpoint | Container max-width |
+| ---------- | ------------------: |
+| `sm`       |               640px |
+| `md`       |               768px |
+| `lg`       |              1024px |
+| `xl`       |              1280px |
+| `2xl`      |              1536px |
+
+< 640px     → width behavior up to 100%
+≥ 640px     → max-width: 640px
+≥ 768px     → max-width: 768px
+≥ 1024px    → max-width: 1024px
+≥ 1280px    → max-width: 1280px
+≥ 1536px    → max-width: 1536px
+
+
+prefedines sizes
+3xs → 256px
+2xs → 288px
+xs  → 320px
+sm  → 384px
+md  → 448px
+lg  → 512px
+xl  → 576px
+2xl → 672px
+3xl → 768px
+4xl → 896px
+5xl → 1024px
+6xl → 1152px
+7xl → 1280px

@@ -1,0 +1,80 @@
+text-align 
+text-left
+
+<p class="text-left">Hello World</p>
+┌──────────────────────────────┐
+│ Hello World                  │
+│                              │
+└──────────────────────────────┘
+
+text-center
+┌──────────────────────────────┐
+│          Hello World         │
+│                              │
+└──────────────────────────────┘
+
+text-right
+┌──────────────────────────────┐
+│                  Hello World │
+│                              │
+└──────────────────────────────┘
+
+text-justify
+┌──────────────────────────────┐
+│ This is a paragraph with     │
+│ multiple lines of text that  │
+│ will be distributed across   │
+│ the available width.         │
+└──────────────────────────────┘
+
+TEXT ALIGN
+────────────────────────
+
+text-left
+→ text-align: left
+
+text-center
+→ text-align: center
+
+text-right
+→ text-align: right
+
+text-justify
+→ text-align: justify
+
+text-start
+→ text-align: start
+
+text-end
+→ text-align: end
+
+LEFT
+┌──────────────────────┐
+│ Text                 │
+└──────────────────────┘
+
+CENTER
+┌──────────────────────┐
+│        Text          │
+└──────────────────────┘
+
+RIGHT
+┌──────────────────────┐
+│                 Text │
+└──────────────────────┘
+
+JUSTIFY
+┌──────────────────────┐
+│ Text is spread across│
+│ the entire line      │
+└──────────────────────┘
+
+START
+┌──────────────────────┐
+│ Text                 │  ← LTR
+└──────────────────────┘
+
+END
+┌──────────────────────┐
+│                 Text │  ← LTR
+└──────────────────────┘

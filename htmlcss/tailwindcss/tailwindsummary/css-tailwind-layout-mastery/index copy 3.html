@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Centered Login Card</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- PAGE -->
+    <div
+      id="app"
+      class="min-h-screen w-full flex items-center justify-center bg-blue-100"
+    >
+      <!-- LOGIN CARD -->
+      <div class="w-full max-w-[350px] rounded-xl bg-white shadow-lg px-6 py-5">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+          <h1 class="text-[18px] font-bold text-gray-900">Welcome Back</h1>
+
+          <p class="text-[10px] text-gray-500 mt-1">Sign in to your account</p>
+        </div>
+
+        <!-- FORM -->
+        <form class="flex flex-col gap-3">
+          <!-- EMAIL -->
+          <input
+            type="email"
+            placeholder="Email address"
+            class="w-full h-[32px] px-3 text-[11px] border border-gray-200 rounded-md outline-none focus:border-blue-500"
+          />
+
+          <!-- PASSWORD -->
+          <input
+            type="password"
+            placeholder="Password"
+            class="w-full h-[32px] px-3 text-[11px] border border-gray-200 rounded-md outline-none focus:border-blue-500"
+          />
+
+          <!-- OPTIONS -->
+          <div class="flex items-center justify-between text-[9px] mt-1">
+            <!-- REMEMBER -->
+            <label class="flex items-center gap-1 text-gray-600">
+              <input
+                type="checkbox"
+                id="remember"
+                class="w-3 h-3 accent-blue-600"
+              />
+
+              <span>Remember me</span>
+            </label>
+
+            <!-- FORGOT PASSWORD -->
+            <a href="#" class="text-blue-600 hover:underline">
+              Forgot password?
+            </a>
+          </div>
+
+          <!-- SIGN IN -->
+          <button
+            type="submit"
+            class="w-full h-[32px] bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium rounded-md transition"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <!-- DIVIDER -->
+        <div class="flex items-center gap-2 my-4">
+          <div class="flex-1 h-px bg-gray-200"></div>
+
+          <span class="text-[8px] text-gray-400"> or continue with </span>
+
+          <div class="flex-1 h-px bg-gray-200"></div>
+        </div>
+
+        <!-- SOCIAL LOGIN -->
+        <div class="flex items-center justify-center gap-8">
+          <!-- GOOGLE -->
+          <button
+            type="button"
+            class="w-7 h-7 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-google text-[14px] text-red-500"></i>
+          </button>
+
+          <!-- GITHUB -->
+          <button
+            type="button"
+            class="w-7 h-7 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-github text-[14px] text-gray-800"></i>
+          </button>
+
+          <!-- LINKEDIN -->
+          <button
+            type="button"
+            class="w-7 h-7 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-linkedin-in text-[14px] text-blue-700"></i>
+          </button>
+        </div>
+
+        <!-- SIGN UP -->
+        <p class="text-center text-[9px] text-gray-500 mt-4">
+          Don't have an account?
+
+          <a href="#" class="text-blue-600 font-medium hover:underline">
+            Sign up
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

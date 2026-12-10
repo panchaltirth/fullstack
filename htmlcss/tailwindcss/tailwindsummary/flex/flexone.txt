@@ -1,0 +1,923 @@
+
+flex 
+FLEX CONTAINER
+│
+├── justify-content → MAIN AXIS
+│
+├── align-items     → CROSS AXIS
+│
+├── align-content   → MULTIPLE FLEX LINES
+│
+└── align-self      → ONE FLEX ITEM
+
+
+flex-row
+
+justify-content
+→ horizontal
+
+align-items
+→ vertical
+
+align-self
+→ one item's vertical position
+
+align-content
+→ multiple wrapped rows vertically
+
+
+flex-col
+
+justify-content
+→ vertical
+
+align-items
+→ horizontal
+
+align-self
+→ one item's horizontal position
+
+align-content
+→ multiple wrapped columns horizontally
+
+<div class="flex">
+  <div>01</div>
+  <div>02</div>
+  <div>03</div>
+</div>
+┌────────────────────────────────────┐
+│ ┌──────┐ ┌──────┐ ┌──────┐        │
+│ │  01  │ │  02  │ │  03  │        │
+│ └──────┘ └──────┘ └──────┘        │
+└────────────────────────────────────┘
+
+flex direction 
+flex-row 
+<div class="flex flex-row">
+01 → 02 → 03
+flex-row-reverse
+<div class="flex flex-row-reverse">
+03 ← 02 ← 01
+flex-col
+<div class="flex flex-col">
+01
+↓
+02
+↓
+03
+
+flex-col-reverse
+<div class="flex flex-col-reverse">
+03
+↓
+02
+↓
+01
+
+
+====================== flex row => justify content ==========================================
+<= horizontal order =>
+flex justficy content 
+justify-start
+<div class="flex flex-row justify-start">
+┌──────────────────────────────┐
+│ [1] [2] [3]                  │
+│                              │
+│                              │
+└──────────────────────────────┘
+
+<div class="flex flex-row justify-end">
+┌──────────────────────────────┐
+│                  [1] [2] [3] │
+└──────────────────────────────┘
+
+
+<div class="flex flex-row justify-center">
+┌──────────────────────────────┐
+│        [1] [2] [3]           │
+└──────────────────────────────┘
+
+
+<div class="flex flex-row justify-between"> space-between 
+all at edges
+┌──────────────────────────────┐
+│ [1]          [2]          [3]│
+└──────────────────────────────┘
+
+
+justify-around
+┌──────────────────────────────┐
+│    [1]     [2]     [3]       │
+└──────────────────────────────┘
+equal space distruvtuib
+
+justify-evenly 
+┌──────────────────────────────┐
+│   [1]    [2]    [3]          │
+└──────────────────────────────┘
+
+========================= flex column => justify content ================================
+column justify vertical alignment 
+
+<div class="flex flex-col justify-start">
+┌────────────────────┐
+│ [1]                │
+│ [2]                │
+│ [3]                │
+│                    │
+│                    │
+└────────────────────┘
+
+
+<div class="flex flex-col justify-end">
+┌────────────────────┐
+│                    │
+│                    │
+│ [1]                │
+│ [2]                │
+│ [3]                │
+└────────────────────┘
+
+
+<div class="flex flex-col justify-center">
+┌────────────────────┐
+│                    │
+│                    │
+│ [1]                │
+│ [2]                │
+│ [3]                │
+│                    │
+│                    │
+└────────────────────┘
+
+
+
+
+<div class="flex flex-col justify-between">
+┌────────────────────┐
+│ [1]                │
+│                    │
+│                    │
+│ [2]                │
+│                    │
+│                    │
+│ [3]                │
+└────────────────────┘
+
+justify-around
+
+┌────────────────────┐
+│       [1]          │
+│                    │
+│       [2]          │
+│                    │
+│       [3]          │
+└────────────────────┘
+
+
+justify-evenly 
+
+┌────────────────────┐
+│                    │
+│       [1]          │
+│                    │
+│       [2]          │
+│                    │
+│       [3]          │
+│                    │
+└────────────────────┘
+
+
+
+====================== flex row => item alignment ================================
+vertical alignment 
+    align ites - item-start 
+
+    <div class="flex flex-row items-start">
+    ┌──────────────────────────────┐
+│ [1] [2] [3]                  │
+│ [1] [2] [3]                  │
+│                              │
+│                              │
+│                              │
+└──────────────────────────────┘
+
+
+<div class="flex flex-row items-end"> items-end 
+┌──────────────────────────────┐
+│                              │
+│                              │
+│                              │
+│ [1] [2] [3]                  │
+│ [1] [2] [3]                  │
+└──────────────────────────────┘
+
+
+<div class="flex flex-row items-center">
+
+┌──────────────────────────────┐
+│                              │
+│ [1] [2] [3]                  │
+│ [1] [2] [3]                  │
+│                              │
+└──────────────────────────────┘
+
+
+======================== flex column => item alignment ================================
+horizontal alignment
+
+<div class="flex flex-col items-center">
+┌──────────────────────┐
+│                      │
+│        [1]           │
+│        [2]           │
+│        [3]           │
+│                      │
+└──────────────────────┘
+
+
+<div class="flex flex-col items-start">
+┌──────────────────────┐
+│ [1]                  │
+│ [2]                  │
+│ [3]                  │
+│                      │
+│                      │
+└──────────────────────┘
+
+<div class="flex flex-col items-end">
+┌──────────────────────┐
+│                  [1] │
+│                  [2] │
+│                  [3] │
+│                      │
+│                      │
+└──────────────────────┘
+
+
+justify-start    → top
+justify-center   → vertical center
+justify-end      → bottom
+justify-between  → vertical distribution
+justify-around   → vertical distribution
+justify-evenly   → vertical distribution
+
+items-start      → left
+items-center     → horizontal center
+items-end        → right
+items-stretch    → horizontal stretch
+items-baseline   → baseline alignment
+
+
+
+align-self 
+flex row 
+
+self-start 
+<div class="flex flex-row items-center h-64">
+<div class="self-start">2</div>
+
+┌──────────────────────────────┐
+│              [2]             │
+│                              │
+│ [1]                 [3]      │
+│                              │
+│                              │
+└──────────────────────────────┘
+
+<div class="flex flex-row items-start h-64">
+  <div>1</div>
+  <div class="self-center">2</div>
+  <div>3</div>
+</div>
+
+┌──────────────────────────────┐
+│ [1]                          │
+│                              │
+│          [2]                 │
+│                              │
+│                       [3]    │
+└──────────────────────────────┘
+
+<div class="flex flex-row items-center h-64">
+  <div>1</div>
+  <div class="self-end">2</div>
+  <div>3</div>
+</div>
+
+┌──────────────────────────────┐
+│                              │
+│ [1]                          │
+│                              │
+│                       [3]    │
+│              [2]             │
+└──────────────────────────────┘
+
+
+
+align self column 
+
+
+<div class="flex flex-col items-center">
+  <div>1</div>
+  <div class="self-start">2</div>
+  <div>3</div>
+</div>
+┌──────────────────────────────┐
+│                              │
+│ [2]                          │
+│             [1]              │
+│             [3]              │
+│                              │
+└──────────────────────────────┘
+
+<div class="flex flex-col items-start">
+  <div>1</div>
+  <div class="self-center">2</div>
+  <div>3</div>
+</div>
+
+
+┌──────────────────────────────┐
+│ [1]                          │
+│                              │
+│             [2]              │
+│                              │
+│ [3]                          │
+└──────────────────────────────┘
+
+<div class="flex flex-col items-center">
+  <div>1</div>
+  <div class="self-end">2</div>
+  <div>3</div>
+</div>
+┌──────────────────────────────┐
+│             [1]              │
+│                              │
+│                         [2]  │
+│                              │
+│             [3]              │
+└──────────────────────────────┘
+
+==========================================================================================================
+
+flex-wrap 
+<div class="flex flex-wrap w-[400px]">
+
+┌──────────────────────────┐
+│ [1]      [2]             │
+│                          │
+│ [3]      [4]             │
+└──────────────────────────┘
+
+
+<div class="flex flex-wrap gap-4">
+
+  <div class="w-64">Card 1</div>
+  <div class="w-64">Card 2</div>
+  <div class="w-64">Card 3</div>
+  <div class="w-64">Card 4</div>
+
+</div>
+┌──────────────────────────────────────────────┐
+│ [ Card 1 ] [ Card 2 ] [ Card 3 ]             │
+│                                              │
+│ [ Card 4 ]                                   │
+└──────────────────────────────────────────────┘
+
+┌─────────────────────┐
+│ [ Card 1 ]          │
+│                     │
+│ [ Card 2 ]          │
+│                     │
+│ [ Card 3 ]          │
+│                     │
+│ [ Card 4 ]          │
+└─────────────────────┘
+You didn't have to manually create rows.
+The browser does it.
+
+===============================================================================================
+flex wrap align content 
+<div class="flex flex-wrap h-80 w-80 border content-*">
+  <div class="w-20 h-10">01</div>
+  <div class="w-20 h-10">02</div>
+  <div class="w-20 h-10">03</div>
+  <div class="w-20 h-10">04</div>
+  <div class="w-20 h-10">05</div>
+  <div class="w-20 h-10">06</div>
+</div>
+01  02  03  04
+05  06
+
+
+content-start 
+<div class="flex flex-wrap h-80 w-80 content-start">
+┌────────────────────────┐
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+│                        │
+│                        │
+│                        │
+└────────────────────────┘
+
+
+content-center
+<div class="flex flex-wrap h-80 w-80 content-center">
+
+┌────────────────────────┐
+│                        │
+│                        │
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+│                        │
+│                        │
+└────────────────────────┘
+
+content-end
+<div class="flex flex-wrap h-80 w-80 content-end">
+┌────────────────────────┐
+│                        │
+│                        │
+│                        │
+│                        │
+│                        │
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+└────────────────────────┘
+
+content-between
+<div class="flex flex-wrap h-80 w-80 content-between">
+┌────────────────────────┐
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│                        │
+│                        │
+│                        │
+│                        │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+└────────────────────────┘
+
+content-around
+<div class="flex flex-wrap h-80 w-80 content-around">
+┌────────────────────────┐
+│                        │
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│                        │
+│                        │
+│                        │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+│                        │
+└────────────────────────┘
+
+
+content-evenly
+<div class="flex flex-wrap h-80 w-80 content-evenly">
+
+┌────────────────────────┐
+│                        │
+│ ┌──┐ ┌──┐ ┌──┐ ┌──┐   │
+│ │01│ │02│ │03│ │04│   │
+│ └──┘ └──┘ └──┘ └──┘   │
+│                        │
+│                        │
+│ ┌──┐ ┌──┐              │
+│ │05│ │06│              │
+│ └──┘ └──┘              │
+│                        │
+└────────────────────────┘
+
+
+==========================================================================
+flex-basis 
+
+
+<div class="flex flex-row w-[800px]">
+
+  <div class="basis-[200px]">A</div>
+  <div class="basis-[300px]">B</div>
+  <div class="basis-[100px]">C</div>
+
+</div>
+
+
+800px parent
+
+┌─────────────────────────────────────────────────────────┐
+│ A 200 │ B 300 │ C 100 │          remaining 200         │
+└─────────────────────────────────────────────────────────┘
+
+
+<div class="flex flex-col h-[800px]">
+
+  <div class="basis-[200px]">A</div>
+  <div class="basis-[300px]">B</div>
+  <div class="basis-[100px]">C</div>
+
+</div>
+┌──────────────────────┐
+│ A                    │ 200
+├──────────────────────┤
+│ B                    │ 300
+├──────────────────────┤
+│ C                    │ 100
+├──────────────────────┤
+│                      │
+│ remaining space      │
+│                      │
+└──────────────────────┘
+
+<div class="flex">
+  <div class="basis-64">A</div>
+  <div class="basis-64">B</div>
+  <div class="basis-128">C</div>
+</div>
+┌──────┬──────┬────────────┐
+│  A   │  B   │     C      │
+│256px │256px │   512px    │
+└──────┴──────┴────────────┘
+
+
+<div class="flex">
+
+  <div class="basis-1/2">A</div>
+  <div class="basis-1/2">B</div>
+
+</div>
+┌──────────────────────────────────────┐
+│           A          │       B       │
+│          50%         │      50%      │
+└──────────────────────────────────────┘
+
+
+<div class="flex">
+
+  <div class="basis-1/3">A</div>
+  <div class="basis-1/3">B</div>
+  <div class="basis-1/3">C</div>
+
+</div>
+┌──────────────┬──────────────┬──────────────┐
+│      A       │      B       │      C       │
+│     1/3      │     1/3      │     1/3      │
+└──────────────┴──────────────┴──────────────┘
+
+<div class="flex">
+
+  <div class="basis-1/3">A</div>
+  <div class="basis-2/3">B</div>
+
+</div>
+    ┌──────────────┬────────────────────────────┐
+│      A       │             B              │
+│     1/3      │            2/3             │
+└──────────────┴────────────────────────────┘
+
+
+<div class="basis-full"> 100 %
+
+<div class="flex flex-wrap">
+
+  <div class="basis-full">Header</div>
+
+  <div class="basis-1/2">Left</div>
+  <div class="basis-1/2">Right</div>
+
+</div>
+┌──────────────────────────────┐
+│            Header            │
+│            100%              │
+├───────────────┬──────────────┤
+│     Left      │     Right    │
+│      50%      │      50%     │
+└───────────────┴──────────────┘
+| Tailwind             | Meaning                          |
+| -------------------- | -------------------------------- |
+| `basis-0`            | Initial basis = 0                |
+| `basis-64`           | Basis from spacing scale         |
+| `basis-128`          | Larger spacing-based basis       |
+| `basis-1/2`          | 50% basis                        |
+| `basis-1/3`          | 33.33% basis                     |
+| `basis-2/3`          | 66.67% basis                     |
+| `basis-full`         | 100% basis                       |
+| `basis-auto`         | Use auto sizing behavior         |
+| `basis-px`           | 1px basis                        |
+| `basis-xs`           | Container-scale basis            |
+| `basis-sm`           | Container-scale basis            |
+| `basis-md`           | Container-scale basis            |
+| `basis-[300px]`      | Custom basis                     |
+| `basis-[30vw]`       | Custom responsive viewport basis |
+| `basis-(--my-basis)` | CSS-variable basis               |
+| `md:basis-1/3`       | Responsive basis                 |
+
+
+
+flex -grow 
+
+<div class="flex w-[800px]">
+
+  <div class="w-[100px] grow">A</div>
+
+  <div class="w-[100px] grow-0">B</div>
+
+  <div class="w-[100px] grow">C</div>
+
+</div>
+800 - 300
+= 500px
+1 + 0 + 1
+= 2
+
+A gets 500 × 1/2 = 250px
+B gets 500 × 0/2 = 0px
+C gets 500 × 1/2 = 250px
+┌─────────────────────┬──────┬─────────────────────┐
+│          A          │  B   │          C          │
+│        350px        │100px │        350px        │
+└─────────────────────┴──────┴─────────────────────┘
+
+
+<div class="flex w-[1000px]">
+
+  <div class="w-[100px] grow">A</div>
+
+  <div class="w-[100px] grow-2">B</div>
+
+  <div class="w-[100px] grow-3">C</div>
+
+</div>
+
+1 + 2 + 3 = 6
+700 × 1/6
+= 116.67px
+700 × 2/6
+= 233.33px
+
+700 × 3/6
+= 350px
+┌───────────────┬────────────────────┬────────────────────────┐
+│       A       │         B          │           C            │
+│   216.67px    │     333.33px       │        450px           │
+└───────────────┴────────────────────┴────────────────────────┘
+
+
+<div class="flex w-[900px]">
+
+  <div class="basis-[100px] grow">A</div>
+  <div class="basis-[100px] grow">B</div>
+  <div class="basis-[100px] grow">C</div>
+
+</div>
+900 - 300
+= 600
+600 / 3
+= 200px
+┌──────────────────┬──────────────────┬──────────────────┐
+│        A         │        B         │        C         │
+│      300px       │      300px       │      300px       │
+└──────────────────┴──────────────────┴──────────────────┘
+<div class="flex w-[1000px]">
+
+  <div class="basis-[200px] grow">A</div>
+
+  <div class="basis-[300px] grow">B</div>
+
+</div>
+A = 200
+B = 300
+
+total = 500
+1000 - 500
+= 500
+┌─────────────────────────┬─────────────────────────────┐
+│            A            │              B              │
+│          450px          │            550px            │
+└─────────────────────────┴─────────────────────────────┘
+
+<div class="flex flex-row w-[800px]">
+
+  <div class="basis-[100px] grow">A</div>
+  <div class="basis-[100px] grow">B</div>
+
+</div>
+┌────────────────────────────┬────────────────────────────┐
+│             A              │             B              │
+│           400px            │           400px            │
+└────────────────────────────┴────────────────────────────┘
+
+<div class="flex">
+
+  <aside class="w-64">
+    Sidebar
+  </aside>
+
+  <main class="grow">
+    Main content
+  </main>
+
+</div>
+┌──────────────┬─────────────────────────────────────┐
+│              │                                     │
+│   SIDEBAR    │             MAIN                    │
+│    256px     │          grows automatically        │
+│              │                                     │
+└──────────────┴─────────────────────────────────────┘
+
+<header class="flex">
+
+  <div>Logo</div>
+
+  <div class="grow">
+    Search
+  </div>
+
+  <div>Profile</div>
+
+</header>
+┌─────────┬─────────────────────────────────────┬─────────┐
+│  Logo   │               Search                │ Profile │
+│         │              GROWS                  │         │
+└─────────┴─────────────────────────────────────┴─────────┘
+
+
+flex shrink 
+<div class="flex w-[600px]">
+
+  <div class="w-[300px] shrink">A</div>
+
+  <div class="w-[300px] shrink">B</div>
+
+  <div class="w-[300px] shrink">C</div>
+
+</div>
+
+
+900 - 600
+= 300px
+300px / 3
+= 100px
+A = 200px
+B = 200px
+C = 200px
+Before:
+
+┌──────────────┬──────────────┬──────────────┐
+│      A       │      B       │      C       │
+│    300px     │    300px     │    300px     │
+└──────────────┴──────────────┴──────────────┘
+                    ↓
+             Parent = 600px
+
+After:
+
+┌─────────┬─────────┬─────────┐
+│    A    │    B    │    C    │
+│  200px  │  200px  │  200px  │
+└─────────┴─────────┴─────────┘
+<div class="flex">
+
+  <aside class="w-64 shrink-0">
+    Sidebar
+  </aside>
+
+  <main class="grow">
+    Main content
+  </main>
+
+</div>
+
+
+
+Sidebar = 256px
+Main = takes remaining space
+
+
+
+<div class="flex w-[600px]">
+
+  <div class="w-[300px] shrink">A</div>
+
+  <div class="w-[300px] shrink-2">B</div>
+
+  <div class="w-[300px] shrink">C</div>
+
+</div>
+
+1 + 2 + 1
+= 4
+A → 1/4 of shrink
+B → 2/4
+C → 1/4
+A = 225px
+B = 150px
+C = 225px
+
+┌──────────────────┬───────────┬──────────────────┐
+│        A         │     B     │        C         │
+│      225px       │   150px   │      225px       │
+└──────────────────┴───────────┴──────────────────┘
+
+order 
+<div class="flex">
+  <div class="order-3">A</div>
+  <div class="order-1">B</div>
+  <div class="order-2">C</div>
+</div>
+1 → 2 → 3
+
+
+<div class="flex">
+  <div class="order-3">A</div>
+  <div class="order-1">B</div>
+  <div class="order-2">C</div>
+</div>
+
+DOM order
+A → B → C
+
+visual order
+B → C → A
+
+
+<div class="flex">
+  <div>A</div>
+  <div>B</div>
+  <div class="order-first">C</div>
+</div>
+C → A → B
+
+
+<div class="flex">
+  <div class="order-last">A</div>
+  <div>B</div>
+  <div>C</div>
+</div>
+B → C → A
+
+
+<div class="flex flex-row">
+
+  <div class="order-3">A</div>
+  <div class="order-1">B</div>
+  <div class="order-2">C</div>
+
+</div>
+┌────┐ ┌────┐ ┌────┐
+│ B  │ │ C  │ │ A  │
+└────┘ └────┘ └────┘
+<div class="flex flex-col">
+
+  <div class="order-3">A</div>
+  <div class="order-1">B</div>
+  <div class="order-2">C</div>
+
+</div>
+┌──────┐
+│  B   │
+├──────┤
+│  C   │
+├──────┤
+│  A   │
+└──────┘
+
+
+<div class="flex flex-wrap">
+
+  <div class="order-3">A</div>
+  <div class="order-1">B</div>
+  <div class="order-2">C</div>
+  <div class="order-4">D</div>
+
+</div>
+ORDER
+  ↓
+B C A D
+  ↓
+WRAPPING
+  ↓
+┌────┬────┐
+│ B  │ C  │
+├────┼────┤
+│ A  │ D  │
+└────┴────┘
+
+========================================================================================

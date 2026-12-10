@@ -1,0 +1,31 @@
+padding 
+p-1  → 4px
+p-2  → 8px
+p-4  → 16px
+p-5  → 20px
+p-6  → 24px
+
+padding individual sides 
+pt-5   → padding-top
+pr-5   → padding-right
+pb-5   → padding-bottom
+pl-5   → padding-left
+
+padding side by side 
+px-5=> left right 
+py-5 => top -bottom 
+
+padding custom value 
+p-[5px]
+
+PARENT
+  padding
+     ↓
+  CHILD moves inward
+
+CHILD
+  padding
+     ↓
+  CONTENT moves inward
+
+  padding % means parent widht divide and answer px 

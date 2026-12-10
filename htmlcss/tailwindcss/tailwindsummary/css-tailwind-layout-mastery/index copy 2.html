@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CSS & Tailwind Layout Mastery</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- PAGE -->
+    <div
+      id="app"
+      class="min-h-screen w-full flex items-center justify-center bg-gray-200 p-6"
+    >
+      <!-- PROFILE CARD -->
+      <div
+        class="w-full max-w-[480px] rounded-xl bg-white p-8 flex flex-col items-center gap-6"
+      >
+        <!-- PROFILE IMAGE -->
+        <div class="w-[200px] h-[200px] rounded-full overflow-hidden shrink-0">
+          <img
+            src="https://images.pexels.com/photos/29996343/pexels-photo-29996343.jpeg?cs=srgb&dl=pexels-gerardo-pantoja-826939143-29996343.jpg&fm=jpg"
+            alt="A beautiful landscape"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- NAME + DESIGNATION -->
+        <div class="text-center">
+          <h1 class="text-2xl font-bold">John Doe</h1>
+
+          <p class="text-lg text-gray-600">Frontend Developer</p>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <p class="max-w-[380px] text-center text-gray-600">
+          Passionate about building beautiful and responsive web applications
+          using modern technologies and frameworks.
+        </p>
+
+        <!-- SOCIAL ICONS -->
+        <div class="flex items-center justify-center gap-6">
+          <a
+            href="#"
+            class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-github text-2xl"></i>
+          </a>
+
+          <a
+            href="#"
+            class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-linkedin-in text-2xl"></i>
+          </a>
+
+          <a
+            href="#"
+            class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-x-twitter text-2xl"></i>
+          </a>
+
+          <a
+            href="mailto:example@gmail.com"
+            class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center"
+          >
+            <i class="fa-regular fa-envelope text-2xl"></i>
+          </a>
+        </div>
+
+        <!-- BUTTON -->
+        <button
+          class="w-full max-w-[420px] h-12 rounded-xl bg-blue-600 text-white text-lg font-semibold"
+        >
+          Follow
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
